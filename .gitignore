@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+*.log
+baza100-progress*.json
+*-work.txt
