@@ -1,11 +1,11 @@
 {
-  "id": "./",
+  "id": "/baza-math/",
   "name": "БАЗА. Математика",
   "short_name": "Математика",
   "description": "Вызов 100: 26 недель подготовки к профильному ЕГЭ",
   "lang": "ru",
   "start_url": "./index.html#home",
-  "scope": "./",
+  "scope": "/baza-math/",
   "display": "standalone",
   "background_color": "#101722",
   "theme_color": "#101722",
