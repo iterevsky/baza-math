@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#122834">
+ <title>БАЗА.100 · Независимая проверка</title>
+ <link rel="stylesheet" href="exams/review.css">
+ <script src="exams/review-core.js" defer></script>
+ <script src="exams/review-ui.js" defer></script>
+</head>
+<body>
+ <header><a href="./index.html">БАЗА.100</a><span> · Контроль на новых задачах</span></header>
+ <main>
+  <h1>Две независимые проверки</h1>
+  <p class="lede">Реши незнакомый вариант в режиме экзамена. После сдачи попроси Базыча передать копии работы двум Астрам. Сайт ничего не отправляет и не ставит официальный балл.</p>
+  <p><a href="methodology/ASTRA_REVIEW.md" download>Скачать методику и шаблон оценки</a></p>
+  <p role="status" id="notice" aria-live="polite" hidden></p>
+  <section id="rehearsal">
+   <h2>Неделя 16 · Разведка</h2>
+   <p>Выдели 235 минут вместо части обычных занятий. Попробуй бланк и веди время, но пометь ещё не изученные позиции. Эта попытка не идёт в итоговую серию.</p>
+   <a href="#new-attempt">К пробнику</a>
+  </section>
+  <section id="new-attempt">
+   <h2>Пробник · 235 минут</h2>
+   <p>До старта возьми только файл формы без ответов. Попроси новый, если знакома хотя бы одна задача. Условия видны после запуска. Используй бумагу и чистовик, без калькулятора, ИИ и подсказок. Таймер не ставится на паузу.</p>
+   <div id="load"><label for="formFile">Выбрать форму (.json)</label><input type="file" accept=".json,application/json" id="formFile">
+    <p id="formMeta"></p><button id="start" disabled>Начать отсчёт</button> <button id="resume" hidden>Восстановить черновик</button> <button id="resumeShared" hidden>Открыть общую версию браузера</button><label for="draftFile">Или открыть скачанную копию черновика (.json)</label><input id="draftFile" type="file" accept=".json,application/json"></div>
+   <div id="session" hidden>
+    <div class="clock" id="clock" aria-label="Осталось времени"></div>
+    <p>На странице можно вписать чистовые ответы. Если письменное на бумаге, отметь номера приложенных страниц и добавь сами фото только в чат. Условия можно распечатать после старта.</p>
+    <button type="button" id="print">Печать условий</button>
+    <div id="tasks"></div>
+    <fieldset id="claim"><legend>Как выполнялась работа</legend>
+     <label><input id="fresh" type="checkbox"> Все условия новые для меня</label>
+     <label><input id="blind" type="checkbox"> Ключей, подсказок и помощи до сдачи не было</label>
+     <label><input id="timed" type="checkbox"> Работал по лимиту, без паузы; это не разведка</label>
+    </fieldset>
+    <button id="submit">Сдать и зафиксировать чистовик</button>
+    <button id="exportDraft">Скачать копию черновика</button> <span id="draftInfo" class="quiet"></span>
+   </div>
+  </section>
+  <section id="compare">
+   <h2>После сдачи · Сверить Астру A и Б</h2>
+   <p>Выбери сохранённую работу, если возвращаешься позже. Два файла для проверки отличаются только меткой проверяющего. В них нет самооценки, ответов или чужой оценки. Приложи эти файлы Базычу в этом чате и попроси проверить их в двух независимых ветках без показа оценок друг другу.</p>
+   <label for="attemptFile">Открыть сданную работу</label><input type="file" accept=".json,application/json" id="attemptFile">
+   <p id="attemptMeta"></p>
+   <div id="downloads" hidden><button id="getAttempt">Скачать чистовик</button> <button id="getA">Пакет для A</button> <button id="getB">Пакет для Б</button>
+    <details><summary>Текст запроса Базычу</summary><blockquote>Проверь варианты A и B двумя изолированными Астрами, не показывая им решения друг друга или мою самооценку. Дай каждой только её пакет, чистовые фото отмеченных задач и точный критерий для проверяющего. Никому не давай чужой ответ до фиксации оценки. Верни два файла JSON по схеме baza100.astra-grade.v1; спорные баллы поясни, но не подменяй их итогом.</blockquote></details>
+    <div class="gradeInputs"><div><label for="gradeA">Полученный JSON оценки A</label><input type="file" accept=".json,application/json" id="gradeA"></div><div><label for="gradeB">Полученный JSON оценки Б</label><input type="file" accept=".json,application/json" id="gradeB"></div></div>
+    <p id="gradeState" role="status"></p><div id="results"></div>
+   </div>
+   <p class="quiet">Астры могут обе ошибиться. Даже согласованная оценка учебная. При расхождении или неразборчивой записи балл остаётся незакрытым. Запроси независимый пересмотр спорных строк и только после него импортируй исправленные отзывы. Никогда не отправляй имя, школу, номер телефона и прочие данные с бланка.</p>
+  </section>
+  <section><h2>Локальные данные</h2><p>Черновик хранится в этом браузере, без отправки наружу. В прогресс курса попадают только отметка о попытке и итог; бланки можно скачать. Смена браузера или удаление данных сайта уберёт локальные записи.</p><button id="forget">Удалить локальный черновик</button></section>
+ </main>
+</body></html>

@@ -14,5 +14,12 @@ Object.assign(LABS,{
  compound2:{title:'Две разные базы',controls:[['p','Рост и снижение, %',1,90,20]],draw:({p})=>{let v=[100,100+p,100-p*p/100],m=v[1];return[svg(v.map((x,i)=>txt(170,20+i*52,`${['Начало','Рост','Снижение'][i]}: ${fmt(x)}`)+bar(20,27+i*52,300*x/m,23,['blue','violet','teal'][i])).join(''),175),`Итоговый коэффициент ${(v[2]/100).toFixed(4)}; потеря ${fmt(p*p/100)}%.`]}},
  scale2:{title:'Длина и площадь',controls:[['k','Коэффициент подобия',1,5,2]],draw:({k})=>{let s='';for(let i=0;i<k*2;i++)for(let j=0;j<k*2;j++)s+=bar(22+i*18,20+j*18,17,17,i<2&&j<2?'blue':'teal',.32);return[svg(s+txt(266,50,`Сторона × ${k}`)+txt(266,78,`Площадь × ${k*k}`),215),`Исходная площадь 4; новая ${4*k*k}. Периметры относятся как ${k}:1.`]}},
  ratio2:{title:'Две зависимости',controls:[['k','Коэффициент',1,10,4],['x','Значение x',1,10,3]],draw:({k,x})=>{let px=i=>25+28*i,py=y=>170-y*14/k;let s='<path d="M25 20V170H315" fill="none" stroke="var(--ink)"/>';s+=`<path d="M${px(0)} ${py(0)} L${px(10)} ${py(10*k)}" stroke="var(--blue)" fill="none" stroke-width="2"/>`;s+=`<polyline points="${Array.from({length:91},(_,i)=>{let a=1+i/10;return px(a)+','+py(k/a)}).join(' ')}" fill="none" stroke="var(--violet)" stroke-width="2"/><circle cx="${px(x)}" cy="${py(k*x)}" r="4" fill="var(--blue)"/><circle cx="${px(x)}" cy="${py(k/x)}" r="4" fill="var(--violet)"/>`;return[svg(s+txt(170,195,`x = ${x}; синяя y = ${k*x}`)+txt(170,215,`фиолетовая y ≈ ${fmt(k/x)}`),230),`Прямая y=kx: отношение y/x=${k}. Обратная y=k/x: произведение xy=${k}. Масштаб оси y зависит от k.`]}},
- prob2:{title:'Равновозможные исходы',controls:[['a','Красных шаров',1,10,3],['b','Синих шаров',1,10,5]],draw:({a,b})=>[svg(Array.from({length:a+b},(_,i)=>`<circle cx="${38+i%8*37}" cy="${35+Math.floor(i/8)*35}" r="13" fill="${i<a?'var(--amber)':'var(--blue)'}"/>`).join('')+txt(170,148,`Красные: ${a}; всего: ${a+b}`)+txt(170,175,`P = ${a}/${a+b}`),190),`Вероятность красного ${fmt(a/(a+b))}; противоположного ${fmt(b/(a+b))}. При одинаковой возможности выбора каждого шара.`]}
+ prob2:{title:'Равновозможные исходы',controls:[['a','Красных шаров',1,10,3],['b','Синих шаров',1,10,5]],draw:({a,b})=>{
+  const balls=Array.from({length:a+b},(_,i)=>{
+    const x=38+i%8*37,y=29+Math.floor(i/8)*36;
+    return `<circle cx="${x}" cy="${y}" r="14" fill="var(--${i<a?'red':'blue'})" fill-opacity=".28" stroke="var(--${i<a?'red':'blue'})"/><text x="${x}" y="${y+5}" font-size="14">${i<a?'К':'С'}</text>`
+  }).join('');
+  return [svg(balls+txt(170,139,`Красные: ${a}; синие: ${b}`)+txt(170,164,`P(К) = ${probText(a,a+b)}`),181),
+    `Каждый шар равновероятен. Красный (К): ${probText(a,a+b)}. Синий (С): ${probText(b,a+b)}.`]
+ }}
 });

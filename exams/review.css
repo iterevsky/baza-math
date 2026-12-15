@@ -1,0 +1,22 @@
+:root {color-scheme:light dark;--bg:#eef2f3;--ink:#142832;--paper:#fff;--line:#b6c8ce;--accent:#195273;--sub:#415768;--soft:#e3eff2;--err:#893519}
+@media(prefers-color-scheme:dark){:root{--bg:#14242c;--ink:#e4edf0;--paper:#1c303a;--line:#627c8a;--accent:#a8d7ef;--sub:#b3c2ca;--soft:#304751;--err:#ffbc9d}}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:1rem max(1rem,calc((100vw - 56rem)/2));background:var(--paper);border-bottom:1px solid var(--line)}
+header a{font-weight:800;white-space:nowrap}
+main{max-width:58rem;margin:auto;padding:1rem 1rem 3rem}
+h1,h2,h3{line-height:1.2}h1{font-size:clamp(1.8rem,6vw,3rem);margin:.8rem 0} h2{font-size:clamp(1.3rem,5vw,1.6rem)} h3{font-size:1.04rem}
+.lede,.quiet{color:var(--sub)}
+section,.task{padding:1rem;border:1px solid var(--line);border-radius:.85rem;background:var(--paper);margin-top:1rem;overflow-wrap:anywhere}
+section:target{outline:2px solid var(--accent)}
+a{color:var(--accent)} button,input,textarea{font:inherit;max-width:100%;line-height:1.45}
+button,input[type=file],input[type=text],textarea{border:1px solid var(--line);border-radius:.4rem;background:var(--soft);color:var(--ink);padding:.45rem .62rem;margin:.15rem 0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{min-height:2.7rem;cursor:pointer} button:disabled{opacity:.65;cursor:default}
+label{display:block} textarea{display:block;width:100%;min-height:6rem}
+fieldset{margin:1rem 0;border:1px solid var(--line)}
+#notice{border:1px solid var(--accent);border-radius:.4rem;padding:.65rem;background:var(--soft)}
+#notice.error,.conflict{color:var(--err)}
+.clock{position:sticky;top:0;background:var(--paper);padding:.25rem .75rem;z-index:1;color:var(--accent);font-variant-numeric:tabular-nums;font-size:1.2rem;font-weight:800;box-shadow:0 2px 8px #1112}
+.statement{white-space:pre-wrap}.gradeInputs{display:flex;gap:1rem;flex-wrap:wrap}
+@media print{header,#rehearsal,#load,#compare,section:last-child,main>h1,.lede,#notice,.clock,#session>p,#print,#claim,#submit,#draftInfo,.answer,.attachment{display:none!important} .task{break-inside:avoid;padding:3mm 0;margin:0;border:0} body,section{background:#fff;color:#000} main,#new-attempt{margin:0;padding:0;border:0;max-width:none}}

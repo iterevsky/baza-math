@@ -3,7 +3,7 @@
  * The default is read-only. It never accesses Git, a network or user storage.
  */
 import {createHash} from 'node:crypto';
-import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {readFileSync,readdirSync,writeFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join,resolve,dirname} from 'node:path';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -19,6 +19,15 @@ export function assets(){
     if(!/^[a-zA-Z0-9_.-]+$/.test(icon))throw Error('Unsupported icon name');
     files.push('./icons/'+icon)
   }
+  const extra=[];
+  for(const sidecar of ['exam-review.html','methodology/bridges.html','methodology/ASTRA_REVIEW.md']){
+    if(existsSync(join(root,sidecar))){
+      extra.push('./'+sidecar);
+      const page=text(sidecar);
+      for(const [,name] of page.matchAll(/(?:src|href)="(?:\.\.\/)?((?:exams|styles)\/[A-Za-z0-9_.-]+\.(?:css|js))(?:\?[^"]*)?"/g))extra.push('./'+name);
+    }
+  }
+  files.push(...new Set(extra));
   const nonScripts=files.slice(2).map(p=>hash(read(p))).join('');
   const html=page.replace(/((?:src|href)=")((?:engine|exams|weeks|styles)\/[A-Za-z0-9_.-]+\.(?:js|css))(?:\?v=[^"]+)?"/g,
     (_,start,name)=>{

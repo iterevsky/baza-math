@@ -7,7 +7,24 @@ const LABS={
  line:{title:'Числовая прямая',controls:[['a','Начало',-10,10,-5],['b','Прибавить',-10,10,8]],draw:({a,b})=>{let lo=Math.min(-10,a,a+b),hi=Math.max(10,a,a+b),x=n=>20+(n-lo)*300/(hi-lo);let ticks='';for(let i=lo;i<=hi;i++){ticks+=`<path d="M${x(i)} 65v7" stroke="var(--muted)"/>${i%2===0?`<text x="${x(i)}" y="88" font-size="9">${i}</text>`:''}`;}return[svg(`<path d="M20 65H320" stroke="var(--muted)"/>${ticks}<path d="M${x(a)} 58Q${(x(a)+x(a+b))/2} 0 ${x(a+b)} 58" stroke="var(--amber)" stroke-width="2" fill="none"/><circle cx="${x(a)}" cy="65" r="5" fill="var(--blue)"/><circle cx="${x(a+b)}" cy="65" r="5" fill="var(--green)"/><text x="${(x(a)+x(a+b))/2}" y="18">${b}</text>`,100),`${a} + (${b}) = ${a+b}. Расстояние от нуля: ${Math.abs(a+b)}.`]}},
  square:{title:'Квадрат растёт слоями',controls:[['n','Сторона квадрата',1,12,5]],draw:({n})=>{let s=130/(n+1),r='';for(let y=0;y<=n;y++)for(let x=0;x<=n;x++)r+=bar(95+x*s,20+y*s,s-1,s-1,x===n||y===n?'amber':'blue',.5);return[svg(r+`<text x="170" y="170">${n}² + ${2*n+1} = ${n+1}²</text>`,183),`${n*n} + ${2*n+1} = ${(n+1)**2}. Новый слой — ${2*n+1} клеток.`]}},
  remainder:{title:'Коробки и остаток',controls:[['n','Предметов',1,60,47],['d','В коробке',2,12,6]],draw:({n,d})=>{let q=Math.floor(n/d),r=n%d,items='';for(let i=0;i<q+(r?1:0);i++){let x=10+(i%10)*32,y=12+Math.floor(i/10)*32;items+=bar(x,y,28,28,i<q?'blue':'amber',.35)+`<text x="${x+14}" y="${y+18}" font-size="11">${i<q?d:r}</text>`;}return[svg(items,Math.max(70,Math.ceil((q+(r?1:0))/10)*32+20)),`${n} = ${d} × ${q} + ${r}. Полных коробок: ${q}; остаток: ${r}.`]}},
- gcd:{title:'Общие делители на практике',controls:[['a','Первая партия',2,60,24],['b','Вторая партия',2,60,36]],draw:({a,b})=>{let g=gcd(a,b),l=a*b/g,w=300/Math.max(a,b),r='';for(let j=0;j<2;j++){let n=j?b:a;for(let i=0;i<n/g;i++)r+=bar(20+i*g*w,25+j*65,g*w-1,31,j?'violet':'blue',.48);r+=`<text x="170" y="${17+j*65}">${n}: группы по ${g}</text>`;}return[svg(r,145),`НОД = ${g}; НОК = ${l}. ${g} × ${l} = ${a} × ${b}.`]}},
+ gcd:{title:'От деления к простым множителям',prompt:'Почему 14 делит обе партии, но не является наибольшим общим делителем? Сопоставь одинаковые множители по одному.',
+  controls:[['a','Первая партия',2,200,84],['b','Вторая партия',2,200,126]],draw:({a,b})=>{
+    function factors(n){
+      const list=[];
+      for(let p=2;p<=n;p++)while(n%p===0){list.push(p);n/=p}
+      return list
+    }
+    const g=gcd(a,b),l=a*b/g,common=factors(g),row=(n,y,col)=>{
+      const digits=common.concat(factors(n/g));
+      return `<text x="38" y="${y+5}" font-size="16">${n} =</text>`+
+        digits.map((v,i)=>bar(65+37*i,y-15,34,30,i<common.length?'teal':col,.24)+
+          `<text x="${82+37*i}" y="${y+5}" font-size="15">${v}</text>`).join('')
+    };
+    const shared=common.length?common.join(' × '):'1';
+    return [svg(`<text x="170" y="20" font-size="15">Общие множители слева</text>`+
+      row(a,50,'blue')+row(b,92,'violet')+`<text x="170" y="136" font-size="14">НОД: ${shared} = ${g}</text>`,151),
+      `${a} = ${factors(a).join(' × ')}; ${b} = ${factors(b).join(' × ')}. ${common.length?'Совпали '+shared+'.':'Общих простых множителей нет.'} НОД = ${g}; НОК = ${l}. Проверка: ${g} × ${l} = ${a} × ${b}.`]
+  }},
  parity:{title:'Чётность в парах',controls:[['a','Первое число',1,15,5],['b','Второе число',1,15,7]],draw:({a,b})=>{let r='';[a,b].forEach((n,j)=>{for(let i=0;i<n;i++){let x=23+i*19,y=23+j*49;r+=`<circle cx="${x}" cy="${y}" r="7" fill="var(--${i===n-1&&n%2?'amber':j?'violet':'blue'})"/>`;if(i%2===1)r+=`<path d="M${x-26} ${y+11}h33" stroke="var(--muted)"/>`;}});return[svg(r,110),`${a} + ${b} = ${a+b}. Остаток при делении суммы на 2: ${(a+b)%2}.`]}},
  fractions:{title:'Одинаковые доли',controls:[['b','Знаменатель первой дроби',2,8,2],['d','Знаменатель второй дроби',2,8,3]],draw:({b,d})=>{let l=b*d/gcd(b,d),r='';[[b,1,15,'blue'],[d,1,59,'violet'],[l,l/b,103,'blue'],[l,l/d,147,'violet']].forEach(([n,k,y,c])=>{for(let i=0;i<n;i++)r+=bar(20+i*300/n,y,300/n-.6,29,i<k?c:'line',i<k?.65:.35);});return[svg(r+`<text x="170" y="197">Общие доли: ${l}</text>`,210),`1/${b} + 1/${d} = ${l/b}/${l} + ${l/d}/${l} = ${l/b+l/d}/${l}.`]}},
  fractionProduct:{title:'Доля от доли',controls:[['a','Выбранные столбцы (из 5)',1,5,2],['c','Выбранные строки (из 6)',1,6,3]],draw:({a,c})=>{let r='';for(let y=0;y<6;y++)for(let x=0;x<5;x++){let color=x<a&&y<c?'teal':x<a?'blue':y<c?'violet':'line';r+=bar(95+x*30,10+y*30,28,28,color,.6);}return[svg(r,200),`${a}/5 × ${c}/6 = ${a*c}/30. Пересечение: ${a*c} клеток из 30.`]}},
@@ -19,7 +36,15 @@ const LABS={
 function svg(s,h){return `<svg viewBox="0 0 340 ${h}" role="img" aria-label="Динамическая схема математического примера" xmlns="http://www.w3.org/2000/svg"><g fill="var(--ink)" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif">${s}</g></svg>`}
 function bar(x,y,w,h,c,o=.4){return `<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="2" fill="var(--${c})" fill-opacity="${o}" stroke="var(--${c})" stroke-width=".6"/>`}
 function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
-function fmt(x){return (Number(x.toFixed(4))||0).toLocaleString('ru-RU')}
+function fmt(x){
+  if(!x)return '0';
+  const rounded=Number(x.toFixed(4));
+  if(!rounded)return x.toExponential(2).replace('.',',').replace('e',' × 10^');
+  return rounded.toLocaleString('ru-RU',{maximumFractionDigits:4})
+}
+function probText(part,all){
+  return part+'/'+all+(10000*part%all?' ≈ ':' = ')+fmt(part/all)
+}
 function mountLab(el,key){
   const l=LABS[key];
   if(!l)return;
@@ -32,7 +57,7 @@ function mountLab(el,key){
     ${l.controls.map(([k,t,min,max,v])=>`<label>${esc(t)}: <output data-out="${k}">${v}</output><input aria-label="${esc(t)}" type="range" data-k="${k}" min="${min}" max="${max}" value="${v}"></label>`).join('')}
     <p class="laboutput" aria-live="polite"></p>
     <div class="lab-tools"><button class="freeze-lab" aria-pressed="false">Сначала предскажу</button><button class="resetlab">Сбросить модель</button></div>
-    <p class="tiny">Схема показывает принцип. Числа можно менять независимо от условия урока. Десятичные значения на модели округлены до четырёх знаков.</p>`;
+    <p class="tiny">Схема показывает принцип. Числа можно менять независимо от условия урока. В десятичных приближениях показываем до четырёх знаков после запятой. Очень малые числа записываем через степень десяти.</p>`;
   const output=el.querySelector('.laboutput'),drawing=el.querySelector('.drawing'),freeze=el.querySelector('.freeze-lab');
   let paused=false;
   function draw(){
@@ -45,7 +70,16 @@ function mountLab(el,key){
     if(paused)return;
     const [s,t]=l.draw(v);
     drawing.innerHTML=s;output.textContent=t;
-    drawing.querySelector('svg')?.setAttribute('aria-label',l.title+'. '+t)
+    const image=drawing.querySelector('svg');
+    if(image){
+      image.setAttribute('aria-label',l.title+'. '+t);
+      const labels=[...image.querySelectorAll('text')].map(el=>el.textContent).filter(Boolean);
+      if(labels.length){
+        const details=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');
+        summary.textContent='Прочитать подписи к схеме';p.textContent=labels.join(' · ');
+        details.append(summary,p);drawing.append(details)
+      }
+    }
   }
   el.addEventListener('input',draw);
   freeze.onclick=()=>{paused=!paused;draw()};

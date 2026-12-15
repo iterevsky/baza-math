@@ -16,12 +16,12 @@ function nav(){
       <summary><span class="week-no">${nn(w.n)}</span><span>${esc(w.title)}<small>${countsDone(w.lessons)}/${w.lessons.length} отмечено</small></span></summary>
       <div class="nav-children">${link(w.route,'Неделя и все дни')}
       ${w.days.filter(d=>d.lessonIds?.length).map(d=>`<details data-key="${k}d${d.day}" ${opened.has(k+'d'+d.day)||isActive&&current?.day===d.day?'open':''}>
-      <summary>День ${d.day} · ${dayNames[d.day-1]}</summary>
+      <summary>День ${d.day} · ${weekday(dueISO(w.n,d.day))}</summary>
       ${d.lessonIds.filter(id=>byId[id]).map(id=>link('lesson-'+id,(state.done[id]?'✓ ':'')+id+'. '+byId[id].title)).join('')}</details>`).join('')}
       ${link(w.practice,'Смешанные задачи')}${link(w.examRoute,'Срез недели')}${link(w.retake,'Пересдача')}</div></details>`
     }).join('')}
     <div class="nav-caption">Настройки и помощь</div>
-    ${link('checkin','Диагностика · 30 минут')}${link('diagnostic','Исходная диагностика')}${link('passport','Учебный паспорт и дата')}${link('sources','Методика и источники')}`;
+    ${link('checkin','Диагностика · 30 минут')}${(state.exam.diagnostic?.start?link('diagnostic','Архив входной работы'):'')}${link('passport','Учебный паспорт и дата')}${link('sources','Методика и источники')}`;
 }
 function search(){
   main.innerHTML=hero('Оглавление','Найти тему','Ищи по названию, формуле, термину или номеру урока. Для позиции экзамена введи, например, №17.')+
@@ -33,14 +33,29 @@ function search(){
     $('#found').textContent=q?'Найдено уроков: '+ls.length:'Все темы доступны в календаре.';
     $('#results').innerHTML=ls.length?lessonRows(ls):tileLink('plan','Календарь на 26 недель')
   };
-  $('#query').oninput=run;run()
+  function remember(anchor=''){
+    try{history.replaceState({...history.state,bazaSearch:{text:$('#query').value,y:window.scrollY,anchor}},'')}catch{}
+  }
+  const prev=history.state?.bazaSearch,field=$('#query');
+  if(typeof prev?.text==='string')field.value=prev.text;
+  field.oninput=()=>{run();remember()};
+  $('#results').addEventListener('click',ev=>{
+    const a=ev.target.closest('a');if(a)remember(a.hash)
+  });
+  run();
+  if(prev)requestAnimationFrame(()=>{
+    if(route!=='search')return;
+    const a=els('#results a').find(el=>el.hash===prev.anchor);
+    if(a)a.focus({preventScroll:true});
+    if(Number.isFinite(prev.y))window.scrollTo(0,prev.y)
+  })
 }
 function render(){
-  stopTimer();expirePapers();
+  stopTimer();syncForRender();expirePapers();
   const r=location.hash.slice(1)||'home';
   if(history.state?.bazaNav===undefined){try{history.replaceState({bazaNav:lastRoute!==null},'')}catch{}}
   route=r;lastRoute=r;nav();closeMenu();
-  const basic={home,plan,pace,quick,review,journal,search,written,mocks,coverage,passport,sources};
+  const basic={'checkin-review':checkinReview,'astra-review':astraPage,'bridge-sine':bridgeSine,home,plan,pace,quick,review,journal,search,written,mocks,coverage,passport,sources};
   const w=/^week(\d\d)?(?:-d([1-7]))?$/.exec(r),l=/^lesson-(\d{2,3})(?:-(proof|practice|end|q\d+))?$/.exec(r);
   const p=/^practice(\d\d)?$/.exec(r),m=/^mix-(\d+\.[1-7]\.\d+)$/.exec(r),d=/^delay-(\d{2,3})$/.exec(r);
   const wn=+(w?.[1]||1),pn=+(p?.[1]||1);
@@ -50,7 +65,17 @@ function render(){
   else if(p&&MODULES[pn-1])mixed(MODULES[pn-1]);
   else if(m&&blocksById[m[1]]){let b=blocksById[m[1]];mixed(MODULES[b.week-1],b)}
   else if(d&&byId[d[1]])delayed(byId[d[1]]);
+  else if(/^gate-(0[1-9]|1[0-9]|2[0-6])$/.test(r))transferGate(+r.slice(5));
   else if(r.startsWith('proof-')&&writtenIndex.has(r.slice(6)))writtenTask(writtenIndex.get(r.slice(6)));
+  else if(/^m0[1-6]-q([1-9]|1\d)$/.test(r)){
+    const [id,q]=r.split('-q'),i=+q-1;
+    assessment(id);
+    if(paperState(papers.get(id))?.finish){
+      const solution=$('#exam-task-'+i+' .answer');
+      if(solution)solution.open=true;
+      focusAfter('exam-task-'+i)
+    }
+  }
   else if(papers.has(r))assessment(r);
   else home();
   document.title=($('#main h1')?.textContent||'Вызов 100')+' · БАЗА. Математика';
