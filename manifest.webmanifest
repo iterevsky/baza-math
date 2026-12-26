@@ -1,14 +1,14 @@
 {
-  "id": "/baza-math/",
-  "name": "БАЗА. Математика",
+  "id": "./",
+  "name": "БАЗА.100 · Математика",
   "short_name": "Математика",
-  "description": "Вызов 100: 26 недель подготовки к профильному ЕГЭ",
+  "description": "Математика по темам на год и разбор с внешним ИИ",
   "lang": "ru",
   "start_url": "./index.html#home",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101722",
-  "theme_color": "#101722",
+  "background_color": "#123e38",
+  "theme_color": "#123e38",
   "icons": [
     {
       "src": "icons/icon-192.png",
