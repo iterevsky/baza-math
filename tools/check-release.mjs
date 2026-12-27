@@ -24,4 +24,26 @@ for(const [j,id] of ids.entries()){
  assert.ok(l.tasks.every(r=>r[1]&&r[3]));count+=l.tasks.length
 }
 assert.equal(count,1313);assert.equal(questions.size,178);for(let i=1;i<=19;i++)assert.ok(examSet.has(i));
-console.log('Проверены ресурсы, 14 глав, 178 параграфов, 1313 задач и 178 новых условий. Версия '+release.version);
+
+const calendar=JSON.parse(html.split('\n').find(s=>s.startsWith('const PLAN51=')).slice(13,-1));
+assert.equal(calendar.length,26);
+const order=calendar.flatMap(row=>row.ns);
+assert.deepEqual(order.slice().sort((a,b)=>a-b),Array.from({length:161},(_,i)=>i<156?i+1:i+5));
+for(const [i,n] of order.entries()){
+ for(const dep of book[ids[n-1]].prereq)assert.ok(order.slice(0,i).includes(book[dep].num),'Опора §'+n);
+}
+assert.deepEqual(calendar.map(w=>w.mock).filter(Boolean),[1,2,3,4,5,6]);
+assert.equal(book.lim.delayed[1].answer,'-6');
+assert.ok(exam.includes('bazaCalendar')&&exam.includes('bazaExam51'));
+assert.equal((html.match(/const BOOK=/g)||[]).length,1);
+assert.ok(ids.every(id=>book[id].look39?.q&&book[id].look39?.why));
+const canon=t=>t.toLowerCase().replace(/\s+/g,'');
+for(const id of ids){
+ const l=book[id],main=l.tasks.map(row=>canon(row[1]));
+ assert.ok(l.delayed.length>=2);
+ for(const q of l.delayed){
+  assert.ok(q.question&&q.solution);
+  assert.ok(!main.includes(canon(q.question)),'Дословный повтор §'+l.num);
+ }
+}
+console.log('Сверены ресурсы, 14 глав, 178 параграфов и моделей, 1313 задач, 26 недель и 6 пробных вариантов. Версия '+release.version);
