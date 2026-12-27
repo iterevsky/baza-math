@@ -14,7 +14,7 @@ function allowed(p){const a=p.split('/');if(!a.every(x=>/^[A-Za-z0-9_.-]+$/.test
 function at(d,p){allowed(p);let q=d;for(const part of p.split('/')){q=path.join(q,part);if(fs.existsSync(q)&&fs.lstatSync(q).isSymbolicLink())fail('Symbolic link: '+q)}return q}
 function bytes(d,p){const q=at(d,p);if(!fs.existsSync(q))return null;if(!fs.statSync(q).isFile())fail('Not a file: '+p);return fs.readFileSync(q)}
 const hash=b=>b===null?null:sha(b);
-const git=(...a)=>execFileSync('git',a,{cwd:root,stdio:['ignore','pipe','pipe']});
+const git=(...a)=>execFileSync('git',a,{cwd:root,maxBuffer:64*1024*1024,stdio:['ignore','pipe','pipe']});
 const gs=(...a)=>git(...a).toString('utf8').trim();
 const gz=(...a)=>git(...a).toString('utf8').split('\0').filter(Boolean);
 function repo(){if(path.resolve(gs('rev-parse','--show-toplevel'))!==root)fail('Run in the BAZA Math repository root');if(gs('branch','--show-current')!=='main')fail('Expected main branch');}
