@@ -26,7 +26,11 @@ for(const [j,id] of ids.entries()){
 assert.equal(count,1313);assert.equal(questions.size,178);for(let i=1;i<=19;i++)assert.ok(examSet.has(i));
 
 const calendar=JSON.parse(html.split('\n').find(s=>s.startsWith('const PLAN51=')).slice(13,-1));
-assert.equal(calendar.length,26);
+// Сохраняем прежнюю последовательность переходов между темами.
+assert.equal(release.pace,'self-paced');
+assert.ok(!Object.hasOwn(release,'week'));
+assert.ok(html.includes('<h1>Мой темп</h1>')&&html.includes('около года'));
+assert.doesNotMatch(html+' '+manifest.description,/26\s*недел|28 часов в неделю|id="(?:hours|begin|end)51"|Осталось до экзамена/i);
 const order=calendar.flatMap(row=>row.ns);
 assert.deepEqual(order.slice().sort((a,b)=>a-b),Array.from({length:161},(_,i)=>i<156?i+1:i+5));
 for(const [i,n] of order.entries()){
@@ -46,4 +50,4 @@ for(const id of ids){
   assert.ok(!main.includes(canon(q.question)),'Дословный повтор §'+l.num);
  }
 }
-console.log('Сверены ресурсы, 14 глав, 178 параграфов и моделей, 1313 задач, 26 недель и 6 пробных вариантов. Версия '+release.version);
+console.log('Сверены ресурсы, 14 глав, 178 параграфов и моделей, 1313 задач, свободный темп и 6 пробных вариантов. Версия '+release.version);
