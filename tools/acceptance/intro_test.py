@@ -77,6 +77,8 @@ def full(p):
     p.goto(url+'#read/unit/2/1')
     p.locator('[data-mode="screen"]').click()
     p.locator('#draft').fill('Вымышленное решение 00.8')
+    # Дожидаемся завершения асинхронной записи под Web Lock.
+    p.wait_for_function("!queued53")
     old=p.evaluate("localStorage.getItem('baza100.book3')")
     assert 'Вымышленное' in old
     p.goto(url+'#intro/8');waitpart(p,8)

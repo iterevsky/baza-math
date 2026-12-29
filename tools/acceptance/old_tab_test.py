@@ -65,7 +65,7 @@ def pin(p,n):
  go(p,'home')
  a=p.locator('main a[href^="#intro/"]').first
  expect(a).to_have_attribute('href','#intro/'+(n or '1'))
- if not n:expect(a).to_have_text('Открыть введение')
+ if not n:expect(a).to_have_text('Начать с введения')
  assert value(p,I)==(n or '0')
  return a.inner_text().strip()
 def answer(p,n):
@@ -99,7 +99,7 @@ def switch(c,old,n):
  # controllerchange приходит ещё во время activate, до окончания удаления прежнего кэша.
  old.wait_for_function("navigator.serviceWorker.controller?.state==='activated'",polling=80,timeout=25000)
  keys=old.evaluate("caches.keys()")
- assert len(keys)==1 and ':5.3.1-' in keys[0],keys
+ assert len(keys)==1 and ':5.4.0-' in keys[0],keys
  c.set_offline(True)
  p=tab(c,'home',current)
  print('Кэш сменился, сеть выключена.',keys[0],'·',pin(p,n))
@@ -195,7 +195,7 @@ with TemporaryDirectory() as t, sync_playwright() as w:
  web=Path(t)
  b=w.chromium.launch(executable_path=args.chromium,args=['--no-sandbox'])
  expect.set_options(timeout=18000)
- print('Chromium',b.version,'· 5.3.1',digest(current))
+ print('Chromium',b.version,'· 5.4.0',digest(current))
  with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=t)) as server:
   url='http://127.0.0.1:%d/index.html'%server.server_port
   th=Thread(target=server.serve_forever,daemon=True);th.start()
