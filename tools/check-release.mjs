@@ -51,3 +51,10 @@ for(const id of ids){
  }
 }
 console.log('Сверены ресурсы, 14 глав, 178 параграфов и моделей, 1313 задач, свободный темп и 6 пробных вариантов. Версия '+release.version);
+
+// Нарушение локального контракта останавливает проверку до браузерного прогона.
+assert.ok(read('AGENTS.md').toString().includes('СТАНДАРТ 001'));
+assert.ok(html.includes("b('undo53'") && html.includes('id="scope53"') && html.includes('00.8'));
+for(const marker of ['data-guess','pendingForecast','sampleReady53','save()','change53','writePin52(n)','checkExtra53','Базыч','Базье'])assert.ok(html.includes(marker),marker);
+for(const key of ['baza100.astra-draft.v1','baza100.astra-seen.v1','baza100.astra-reviews.v1'])assert.ok(exam.includes(key));
+for(const key of ['const STORAGE=','localStorage.setItem(STORAGE,raw)','frame.srcdoc=docs[path]',"const tabKey=C.draftKey+'.this-tab'",'const save=(k,o)=>{try{localStorage.setItem','localStorage.removeItem(C.draftKey)','function storeProfile(previous,profile,local){'])assert.equal(exam.split(key).length,2,key);
