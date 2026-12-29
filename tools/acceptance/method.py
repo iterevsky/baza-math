@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import Counter
 
 HASHES={
-    'const BOOK=': '30f40ccc5484bf38b74f8a41a38986ba44e4f9f218aa9efb276448242db45504',
+    'const BOOK=': 'f434e76c5e1a5f0a938aaf0ec41e706bec8df2f355990e548f709b9abedd3038',
     ' PARTS=': '55ae29f4c2d8459070eea7c4af6207d29efb194898cdea209c5373984972a0a6',
     'const PLAN51=':'ba3c5d6de82c58845043abcbd385e27d92b2fde2fe1dd66af079f00430f7caeb'
 }
@@ -13,7 +13,7 @@ def read_array(document,tag):
     value,end=json.JSONDecoder().raw_decode(raw)
     digest=hashlib.sha256(raw[:end].encode()).hexdigest()
     if tag in HASHES:
-        require(digest==HASHES[tag],f'Изменились исходные данные {tag} версии 5.2.1')
+        require(digest==HASHES[tag],f'Изменились исходные данные {tag} версии 5.5.1')
     print(tag.strip(' ='),digest)
     return value
 

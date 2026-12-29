@@ -4,7 +4,7 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 root=here.parents[1]
 parser=argparse.ArgumentParser()
-parser.add_argument('--base',required=True,type=Path,help='Отдельная распакованная папка издания 5.3.1 или 5.2.1')
+parser.add_argument('--base',required=True,type=Path,help='Отдельная распакованная папка издания 5.5.1, 5.5.0, 5.4.1, 5.3.1 или 5.2.1')
 parser.add_argument('--chromium',default=os.getenv('CHROMIUM') or shutil.which('chromium') or shutil.which('google-chrome'))
 parser.add_argument('--only',nargs='+',choices=['intro','forecast','sample','archive','visual','method','data'])
 args=parser.parse_args()
