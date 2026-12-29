@@ -150,14 +150,14 @@ def migrate():
  mark_release(site,int(time.time()))
  a.evaluate("()=>{window.refreshed=false;navigator.serviceWorker.addEventListener('controllerchange',()=>window.refreshed=true)}")
  a.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>true)')
- a.wait_for_function("async()=> (await caches.keys()).some(x=>x.includes('5.4.0-'))",timeout=18000)
- a.wait_for_function('window.refreshed',timeout=45000);a.reload();print('Версия на странице',a.locator('footer').last.inner_text(),flush=True);a.wait_for_function("document.querySelector('body > footer').textContent.includes('5.4.0')")
+ a.wait_for_function("async()=> (await caches.keys()).some(x=>x.includes('5.4.1-'))",timeout=18000)
+ a.wait_for_function('window.refreshed',timeout=45000);a.reload();print('Версия на странице',a.locator('footer').last.inner_text(),flush=True);a.wait_for_function("document.querySelector('body > footer').textContent.includes('5.4.1')")
  assert saved(a)['results']['unit_1']['answer']=='6' and storage(a)[I]=='6'
  c.set_offline(True);a.reload();load(a,'intro/8');load(a,U);answer(a,'8');a.reload();assert a.input_value('#answer')=='8'
- note('Обновление PWA на одном адресе, переход '+version+' → 5.4.0 и офлайн с F5 и новой записью. '+str(a.evaluate('caches.keys()')))
+ note('Обновление PWA на одном адресе, переход '+version+' → 5.4.1 и офлайн с F5 и новой записью. '+str(a.evaluate('caches.keys()')))
  c.close()
  c=profile();p=tab(c,'journal');send(p,j);assert saved(p)['results']['unit_1']['firstText']=='6'
- note('Импорт файла, созданного браузером в '+version+', на чистое устройство 5.4.0.')
+ note('Импорт файла, созданного браузером в '+version+', на чистое устройство 5.4.1.')
  c.close()
 with tempfile.TemporaryDirectory() as t,sync_playwright() as pw:
  site=Path(t)/'site';shutil.copytree(base,site,ignore=shutil.ignore_patterns('.git'))
